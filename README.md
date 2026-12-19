@@ -6,8 +6,8 @@ One CLI for keeping many repositories to the same standards: templates for new
 repos, checks that report where an existing repo falls short, and a way to roll
 a standards change out to the repos that already exist.
 
-> **Status: early.** The design is settled; the code is starting with `check` and
-> `audit`. Expect breaking changes.
+> **Status: early.** `check` and `audit` work; `new` and `update` are next.
+> Expect breaking changes.
 
 ## Why
 
@@ -17,14 +17,35 @@ reach new repos. repotools makes each standard a check that gives the same
 answer every time, from a person, an agent, CI or a timer, and it keeps
 templates and checks in one place so they change together.
 
-## Commands (planned)
+## Usage
+
+```sh
+repotools check                      # the repo you're in
+repotools check seandavi/omicidx --json
+repotools audit --owner seandavi --days 60   # repos pushed in the last 60 days
+```
+
+`check` exits 1 when a check fails, so it can gate CI. A check that can't be
+determined (no completed CI runs, say) shows `?` and doesn't fail.
+
+## Checks
+
+| ID | Passes when |
+|---|---|
+| `merge.required-checks` | The default branch requires at least one status check (branch protection or a ruleset) |
+| `merge.delete-branch-on-merge` | Merged branches are deleted automatically |
+| `ci.present` | At least one active workflow in `.github/workflows/` |
+| `ci.green` | The latest completed run of each workflow on the default branch succeeded |
+| `task.just-check` | A justfile with a `check` recipe, so local and CI checks are one command |
+
+## Commands
 
 | Command | What it does |
 |---|---|
 | `repotools check [--fix]` | Check one repo against the standards; JSON output for CI and agents |
 | `repotools audit` | Run `check` read-only across every repo an account owns, with a summary table |
-| `repotools new <stack> <name>` | Create a repo from a template, apply settings, then `check` |
-| `repotools update` | Pull template changes into an existing repo (`copier update`) and open a PR |
+| `repotools new <stack> <name>` (planned) | Create a repo from a template, apply settings, then `check` |
+| `repotools update` (planned) | Pull template changes into an existing repo (`copier update`) and open a PR |
 
 ## Built on
 

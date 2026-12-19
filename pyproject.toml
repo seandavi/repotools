@@ -1,0 +1,28 @@
+[project]
+name = "repotools"
+version = "0.1.0"
+description = "Repository standards as templates and checks"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Sean Davis" }]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+repotools = "repotools.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8", "pyright>=1.1.390"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pyright]
+include = ["src", "tests"]
