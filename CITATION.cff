@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "repotools: repository standards as templates and checks"
+message: If you use this software, please cite it as below.
+type: software
+authors:
+  - given-names: Sean
+    family-names: Davis
+repository-code: https://github.com/seandavi/repotools
+abstract: >-
+  A command-line tool that keeps many repositories to the same standards:
+  templates for new repositories, mechanical checks of existing ones, and
+  template updates rolled out as pull requests.
+keywords:
+  - developer-tools
+  - github
+  - repository-standards
+  - copier
+license: MIT

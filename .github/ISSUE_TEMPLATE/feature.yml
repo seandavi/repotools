@@ -1,0 +1,11 @@
+name: New standard or feature
+description: A check, template or command repotools should have
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What should it check or do, and why?
+      description: For a new check, say how it can be verified mechanically.
+    validations:
+      required: true
